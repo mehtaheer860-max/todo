@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anniversary Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffe4ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .hidden { display: none; }
+    .center { text-align: center; }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover { background: #e63956; }
+
+    .falling {
+      position: absolute;
+      top: -50px;
+      animation: fall 6s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Bulb */
+    .bulb {
+      width: 100px;
+      height: 140px;
+      background: #f1c40f;
+      border-radius: 50% 50% 40% 40%;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 0 0px yellow;
+      transition: box-shadow 0.5s ease;
+    }
+    .bulb:after {
+      content: '';
+      width: 40px;
+      height: 20px;
+      background: #555;
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 5px;
+    }
+    .bulb.on {
+      box-shadow: 0 0 50px 20px yellow;
+      background: #ffeb3b;
+    }
+
+    /* Cake */
+    .cake {
+      width: 160px;
+      height: 180px;
+      background: #6b3e38;
+      border-radius: 0 0 80px 80px;
+      margin: 0 auto;
+      position: relative;
+      overflow: visible;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: bounce 1.2s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-12px); }
+    }
+
+    .icing {
+      width: 160px;
+      height: 80px;
+      background: linear-gradient(to bottom, #fff 60%, pink 100%);
+      border-radius: 80px 80px 60px 60px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      box-shadow: inset 0 -4px 0 rgba(255,255,255,0.5);
+    }
+
+    .cake::before {
+      content: '';
+      position: absolute;
+      top: 70px;
+      left: 10px;
+      width: 140px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+      box-shadow: 0 10px 0 pink, 20px 20px 0 pink, 40px 10px 0 pink;
+      z-index: 1;
+    }
+
+    .candle {
+      width: 8px;
+      height: 40px;
+      background: red;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+    .flame {
+      width: 8px;
+      height: 12px;
+      background: gold;
+      border-radius: 50%;
+      position: absolute;
+      top: -12px;
+      left: 0;
+      animation: flicker 0.8s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { opacity: 0.7; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    .photo-pair {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1 -->
+  <div id="step1" class="center">
+    <h1 style="color:#ff4d6d;">Hello</h1>
+    <h2 style="color:#d63384;">KuchuPuchu</h2>
+    <button onclick="showBulb()">💡 Light Up the Room</button>
+  </div>
+
+  <!-- Step Bulb -->
+  <div id="stepBulb" class="center hidden">
+    <h2 style="color:#444;">Tap the bulb to switch it on</h2>
+    <div id="bulb" class="bulb" onclick="turnOnBulb()"></div>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="step2" class="center hidden">
+    <h2 style="font-size:32px; color:#444;">Every Moment</h2>
+    <h2 style="font-size:28px; color:#ff4d6d;">With You</h2>
+    <h2 style="font-size:24px; color:#9b59b6;">Is Pure Magic ✨</h2>
+    <button onclick="showCake()">✨ Continue</button>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="step3" class="center hidden">
+    <h2>🎂 I Cooked An Anniversary Cake For You! 🎂</h2>
+    <p>Make a wish and cut the cake bb...</p>
+    <div class="cake">
+      <div class="icing"></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+    <button onclick="cutCake()">Cut the Cake!</button>
+  </div>
+
+  <!-- Step 4 -->
+  <div id="step4" class="center hidden">
+    <h2 style="color:#ff4d6d;">🍰 Cake Time! 🎉</h2>
+    <p>Happy Anniversary ❤️</p>
+
+    <div style="position: relative; display: inline-block;">
+      <div class="cake" style="margin-bottom: 40px;">
+        <div class="icing"></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+
+      <!-- Photos around cake -->
+      <img src="C:\Users\heer mehta\OneDrive\Desktop\heerrrriye\IMG-20250901-WA0004[1].jpg" style="position:absolute; top:-100px; left:-120px;" class="photo-pair">
+      <img src="C:\Users\heer mehta\OneDrive\Desktop\heerrrriye\IMG-20250901-WA0005[1].jpg" style="position:absolute; top:-100px; right:-120px;" class="photo-pair">
+      <img src="C:\Users\heer mehta\OneDrive\Desktop\heerrrriye\IMG-20250901-WA0006[1].jpg" style="position:absolute; bottom:-120px; left:-100px;" class="photo-pair">
+      <img src="C:\Users\heer mehta\OneDrive\Desktop\heerrrriye\IMG-20250901-WA0013[1].jpg" style="position:absolute; bottom:-120px; right:-100px;" class="photo-pair">
+    </div>
+  </div>
+
+  <script>
+    function showBulb() {
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('stepBulb').classList.remove('hidden');
+    }
+
+    function turnOnBulb() {
+      const bulb = document.getElementById('bulb');
+      bulb.classList.add('on');
+
+      setTimeout(() => {
+        document.getElementById('stepBulb').classList.add('hidden');
+        document.getElementById('step2').classList.remove('hidden');
+
+        setInterval(() => {
+          let element = document.createElement('div');
+          element.classList.add('falling');
+          element.innerHTML = Math.random() > 0.5 ? '❤️' : '⭐';
+          element.style.left = Math.random() * 100 + 'vw';
+          element.style.fontSize = (18 + Math.random() * 20) + 'px';
+          document.body.appendChild(element);
+          setTimeout(() => element.remove(), 6000);
+        }, 350);
+      }, 1500);
+    }
+
+    function showCake() {
+      document.getElementById('step2').classList.add('hidden');
+      document.getElementById('step3').classList.remove('hidden');
+    }
+
+    function cutCake() {
+      document.getElementById('step3').classList.add('hidden');
+      document.getElementById('step4').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
